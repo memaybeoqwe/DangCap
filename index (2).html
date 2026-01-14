@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ứng dụng Toán học Thực tế – Hình học</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #ecfeff;
+      color: #0c4a6e;
+    }
+    header {
+      background: linear-gradient(135deg, #7dd3fc, #bae6fd);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+    h2 {
+      color: #0369a1;
+      margin-top: 0;
+    }
+    .problem {
+      background: #f0f9ff;
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+    .illustration {
+      text-align: center;
+      margin: 25px 0;
+    }
+    button {
+      background: #7dd3fc;
+      color: #0c4a6e;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #38bdf8;
+      transform: translateY(-2px);
+    }
+    .solution {
+      display: none;
+      margin-top: 20px;
+      padding: 22px 26px;
+      background: #e0f2fe;
+      border-left: 6px solid #38bdf8;
+      border-radius: 16px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Ứng dụng Toán học Thực tế</h1>
+  <p>Hình học lớp 12 – Toán học gắn liền với đời sống</p>
+</header>
+
+<main>
+
+  <div class="problem">
+    <h2>I. Giới thiệu</h2>
+    <p>
+      Hình học không chỉ tồn tại trong sách vở mà còn xuất hiện rất nhiều trong
+      kiến trúc, xây dựng và thiết kế không gian sống. Dưới đây là một số bài toán
+      hình học thực tế giúp học sinh vận dụng kiến thức Toán 12 để giải quyết
+      những vấn đề gần gũi với đời sống.
+    </p>
+  </div>
+
+  <!-- BÀI TOÁN 1 -->
+  <div class="problem">
+    <h2>Bài toán 1: Thiết kế sân vườn hình chữ nhật</h2>
+    <p>
+      Một khu vườn hình chữ nhật có chu vi 40 m. Người ta muốn thiết kế sao cho
+      diện tích khu vườn là lớn nhất. Hãy xác định kích thước khu vườn.
+    </p>
+
+    <div class="illustration">
+      <svg viewBox="0 0 360 200" width="90%">
+        <rect x="40" y="40" width="280" height="120" rx="15" fill="#bae6fd" stroke="#0284c7" stroke-width="3" />
+        <text x="180" y="30" text-anchor="middle" font-size="14" fill="#0c4a6e">Khu vườn hình chữ nhật</text>
+        <text x="180" y="110" text-anchor="middle" font-size="16" fill="#0369a1">Diện tích S</text>
+        <text x="180" y="170" text-anchor="middle" font-size="14" fill="#0c4a6e">Chu vi = 40 m</text>
+      </svg>
+    </div>
+
+    <button onclick="toggle('s1')">Xem lời giải chi tiết</button>
+    <div class="solution" id="s1">
+      <p>Gọi chiều dài là x (m), chiều rộng là y (m).</p>
+      <p>Chu vi: 2(x + y) = 40 ⇒ x + y = 20 ⇒ y = 20 − x.</p>
+      <p>Diện tích: S = x·y = x(20 − x) = −x² + 20x.</p>
+      <p>Đây là hàm bậc hai đạt giá trị lớn nhất khi x = 10.</p>
+      <p>⇒ Khu vườn là hình vuông cạnh 10 m, diện tích lớn nhất là 100 m².</p>
+      <p><em>Ý nghĩa thực tế:</em> Khi cần diện tích lớn nhất với chu vi cố định,
+      hình vuông là lựa chọn tối ưu.</p>
+    </div>
+  </div>
+
+  <!-- BÀI TOÁN 2 -->
+  <div class="problem">
+    <h2>Bài toán 2: Thiết kế bồn hoa hình tròn</h2>
+    <p>
+      Một bồn hoa hình tròn có bán kính 2 m. Tính diện tích bồn hoa để ước lượng
+      lượng đất cần sử dụng.
+    </p>
+
+    <div class="illustration">
+      <svg viewBox="0 0 300 200" width="80%">
+        <circle cx="150" cy="100" r="60" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" />
+        <line x1="150" y1="100" x2="210" y2="100" stroke="#0ea5e9" stroke-width="3" />
+        <text x="180" y="90" font-size="14" fill="#0c4a6e">r = 2 m</text>
+        <text x="150" y="180" text-anchor="middle" font-size="14" fill="#0369a1">Bồn hoa hình tròn</text>
+      </svg>
+    </div>
+
+    <button onclick="toggle('s2')">Xem lời giải chi tiết</button>
+    <div class="solution" id="s2">
+      <p>Diện tích hình tròn: S = πr².</p>
+      <p>Thay r = 2 m ⇒ S = 4π ≈ 12,56 m².</p>
+      <p><em>Ý nghĩa thực tế:</em> Kết quả giúp người thiết kế tính toán chính xác
+      lượng đất, phân bón cần dùng cho bồn hoa.</p>
+    </div>
+  </div>
+
+  <!-- BÀI TOÁN 3 -->
+  <div class="problem">
+    <h2>Bài toán 3: Bể nước hình hộp chữ nhật</h2>
+    <p>
+      Một bể nước hình hộp chữ nhật có chiều dài 2 m, chiều rộng 1,5 m và chiều cao
+      1,2 m. Tính thể tích nước tối đa mà bể có thể chứa.
+    </p>
+
+    <div class="illustration">
+      <svg viewBox="0 0 360 220" width="90%">
+        <rect x="60" y="60" width="200" height="120" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" />
+        <line x1="60" y1="60" x2="100" y2="30" stroke="#0284c7" stroke-width="3" />
+        <line x1="260" y1="60" x2="300" y2="30" stroke="#0284c7" stroke-width="3" />
+        <line x1="100" y1="30" x2="300" y2="30" stroke="#0284c7" stroke-width="3" />
+        <text x="160" y="200" text-anchor="middle" font-size="14" fill="#0369a1">Bể nước hình hộp chữ nhật</text>
+      </svg>
+    </div>
+
+    <button onclick="toggle('s3')">Xem lời giải chi tiết</button>
+    <div class="solution" id="s3">
+      <p>Thể tích hình hộp chữ nhật: V = dài × rộng × cao.</p>
+      <p>V = 2 × 1,5 × 1,2 = 3,6 m³.</p>
+      <p><em>Ý nghĩa thực tế:</em> Giúp xác định dung tích bể để sử dụng nước hợp lý
+      trong sinh hoạt.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Quỳnh Chi – 12A4 | Bài cá nhân
+</footer>
+
+<script>
+  function toggle(id) {
+    const e = document.getElementById(id);
+    e.style.display = e.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</body>
+</html>
